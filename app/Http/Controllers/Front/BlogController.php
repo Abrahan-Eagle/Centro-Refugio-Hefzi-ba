@@ -218,8 +218,17 @@ class BlogController extends Controller
      */
     public function like(Request $request, $slug){
 
+        // Validar que el slug no esté vacío
+        if (empty($slug)) {
+            return back()->with('error', 'Slug inválido');
+        }
 
         $post = Post::where('slug', $slug)->where('level', 'blog')->pluck('id')->first();
+        
+        // Validar que el post existe
+        if (!$post) {
+            return back()->with('error', 'Post no encontrado');
+        }
         $like = Likes::where('post_id', $post)->first();
         $likex = Likes::where('post_id', $post)->get();
         $likey = Likes::where('post_id', $post)->pluck('id')->first();
@@ -276,7 +285,17 @@ class BlogController extends Controller
      */
     public function dislike($slug){
 
+        // Validar que el slug no esté vacío
+        if (empty($slug)) {
+            return back()->with('error', 'Slug inválido');
+        }
+
         $post = Post::where('slug', $slug)->where('level', 'blog')->pluck('id')->first();
+        
+        // Validar que el post existe
+        if (!$post) {
+            return back()->with('error', 'Post no encontrado');
+        }
         $like = Likes::where('post_id', $post)->first();
         $likex = Likes::where('post_id', $post)->get();
         $likey = Likes::where('post_id', $post)->pluck('id')->first();

@@ -116,7 +116,7 @@ class PostController extends Controller
             ->get();
             
             foreach ($ON_OFF as $value) {
-                if ($value->activity = 'ON' ) {
+                if ($value->activity == 'ON' ) {
                     $value->activity = 'OFF';
                     $value->save();
                 }
