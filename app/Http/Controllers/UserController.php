@@ -88,8 +88,7 @@ class UserController extends Controller
 
           $user->update($request->all());
           $user->roles()->sync($request->get('roles'));
-          return redirect()->route('users.index')->with('status_success', 'User updated
-    successfully');
+          return redirect()->route('users.index')->with('status_success', 'User updated successfully');
      }
 
      /**
